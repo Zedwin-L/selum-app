@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELUM - Connection Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #1a1a1a; color: white; }
+        .card { background: #2a2a2a; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); text-align: center; max-width: 400px; width: 100%; }
+        h1 { margin-bottom: 0.5rem; color: #4ade80; }
+        .status { margin-top: 20px; padding: 10px; border-radius: 6px; background: #333; font-weight: bold; }
+        .success { color: #4ade80; border: 1px solid #4ade80; }
+        .error { color: #f87171; border: 1px solid #f87171; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>SELUM SYSTEM</h1>
+        <p>Wilyke Inventory Connection</p>
+        <div id="status" class="status">Connecting to Database...</div>
+    </div>
+
+    <script>
+        // ✅ YOUR URL IS ALREADY ENTERED BELOW:
+        const supabaseUrl = 'https://etfexzkgccpvencmstnd.supabase.co'
+        
+        // ⚠️ PASTE YOUR LONG 'anon' KEY (starts with eyJ...) INSIDE THE QUOTES BELOW:
+        const supabaseKey = 'sb_publishable__ZZffgyANRCxo0JTvNiJFQ_NHsXUvhu'
+
+        const supabase = supabase.createClient(supabaseUrl, supabaseKey)
+
+        async function checkConnection() {
+            const statusDiv = document.getElementById('status');
+            
+            // We try to read the locations table to see if the door is open
+            const { data, error } = await supabase.from('locations').select('*');
+
+            if (error) {
+                console.error(error);
+                statusDiv.innerText = "CONNECTION FAILED: " + error.message;
+                statusDiv.className = "status error";
+            } else {
+                statusDiv.innerText = "SUCCESS! LINKED TO SUPABASE.";
+                statusDiv.innerHTML += "<br><span style='font-size:0.8em; color:#ccc'>Found " + data.length + " locations.</span>";
+                statusDiv.className = "status success";
+            }
+        }
+
+        checkConnection();
+    </script>
+</body>
+</html>
